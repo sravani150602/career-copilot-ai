@@ -1,0 +1,819 @@
+Project Title
+
+CareerCopilot AI
+An AI-powered job search and career preparation platform for students and fresh graduates.
+
+1. Big Idea
+Problem
+
+Students struggle to find relevant jobs because:
+
+jobs are scattered across multiple platforms
+they do not know which jobs fit their profile
+they apply blindly without knowing missing skills
+resumes are not tailored to each role
+they do not track applications properly
+they do not know how to prepare for interviews based on job descriptions
+Solution
+
+Build a platform where a student:
+
+uploads resume
+chooses target role
+sees matching jobs from multiple sources
+gets AI-based job fit score
+sees missing skills
+gets resume improvement suggestions
+generates interview questions
+tracks applications in one place
+
+So this is not just a job board.
+It is an AI decision-support system for students.
+
+2. Main Product Vision
+
+You are building a system that answers:
+
+“Given this student profile, which jobs are best, why, what skills are missing, and how should the student improve to increase chances?”
+
+That makes it much more powerful than plain job scraping.
+
+3. Core Modules
+
+You should build 6 modules.
+
+Module 1: Job Collection Engine
+
+This fetches jobs from different sources.
+
+Possible sources:
+
+LinkedIn-like sample data
+company career pages
+Greenhouse job boards
+Lever job boards
+Indeed-like structured data if available
+internship/job datasets for demo
+
+What it does:
+
+fetch jobs
+normalize them into one format
+store them in database
+Module 2: Resume Parsing and Profile Builder
+
+Student uploads resume PDF or DOCX.
+
+System extracts:
+
+name
+skills
+projects
+education
+work experience
+target domain
+
+This becomes the student profile.
+
+Module 3: AI Job Match Engine
+
+This compares:
+
+student profile
+with
+job requirements
+
+Outputs:
+
+match score
+strengths
+missing skills
+why this job is suitable
+Module 4: Resume Optimization Agent
+
+For a selected job, AI suggests:
+
+better bullet points
+keyword improvements
+role-specific rewrite
+relevant skills to highlight
+Module 5: Interview Preparation Agent
+
+For a selected job, AI generates:
+
+likely technical questions
+behavioral questions
+important topics
+company-specific preparation points
+Module 6: Application Tracker Dashboard
+
+Student can mark:
+
+saved
+applied
+interview
+rejected
+offer
+
+This gives product completeness.
+
+4. End-to-End User Journey
+
+This is how the product works from the user side.
+
+Step 1
+
+Student signs in.
+
+Step 2
+
+Uploads resume.
+
+Step 3
+
+System parses resume and creates profile.
+
+Step 4
+
+Student selects preferences:
+
+role: software engineer / data analyst / AI engineer
+location
+remote/hybrid/on-site
+internship/full-time
+experience level: fresher/student
+Step 5
+
+System fetches matching jobs.
+
+Step 6
+
+AI ranks jobs by fit score.
+
+Step 7
+
+Student clicks on a job.
+
+System shows:
+
+job description
+match score
+matched skills
+missing skills
+resume suggestions
+interview questions
+Step 8
+
+Student saves or tracks application.
+
+That is your full workflow.
+
+5. Real-Time or Not?
+
+This is a very important question.
+
+Best answer:
+
+Use a hybrid model.
+
+Not fully real-time scraping
+
+Do not scrape everything live during demo. That will be unstable and risky.
+
+Instead use:
+Scheduled fetching
+every few hours
+every day
+On-demand refresh
+user clicks refresh jobs for selected role/source
+
+This is the best product design.
+
+Why?
+
+Because real-time scraping from many job sites:
+
+is slow
+can fail
+may get blocked
+is hard for live demo
+creates bad user experience
+Recommended architecture
+scheduler fetches jobs every 6 or 12 hours
+stores them in database
+frontend reads from database instantly
+optional “Refresh Now” button triggers new fetch for a source
+
+So when stakeholders ask:
+“Is it real time?”
+
+You say:
+
+“The platform uses near-real-time synchronization. Jobs are fetched periodically and normalized into our database for fast search and scoring. We also support on-demand refresh for selected sources.”
+
+That sounds professional.
+
+6. How Jobs Are Fetched
+
+There are 3 realistic ways.
+
+Option A: Use public APIs / job board feeds
+
+Best where available.
+
+Examples:
+
+Greenhouse boards
+Lever boards
+company careers pages with structured JSON
+Option B: Web scraping
+
+Use carefully for demo or only for allowed sources.
+
+Tools:
+
+Python requests
+BeautifulSoup
+Playwright or Selenium if needed
+Option C: Pre-collected dataset + scheduled updates
+
+Best for stable demo.
+
+Use:
+
+a sample dataset of jobs
+plus a few live sources for freshness
+Best approach for you
+
+Use Option C + Option A.
+
+Meaning:
+
+maintain a clean job database
+supplement with limited live or scheduled fetches from structured sources
+
+This gives both:
+
+stability
+realism
+7. High-Level Architecture
+Frontend
+
+Next.js + TypeScript
+
+Backend API
+
+FastAPI in Python
+
+AI Layer
+
+OpenAI API
+
+Databases
+PostgreSQL for structured data
+MongoDB for flexible AI logs / parsed resume JSON / conversation traces
+Scheduler / background jobs
+Celery / APScheduler / cron-based worker
+fetch jobs periodically
+File storage
+AWS S3 for resumes and generated reports
+Deployment
+AWS EC2 / Elastic Beanstalk / Lambda
+or
+Render + Vercel + Supabase/Neon + Mongo Atlas for simpler demo
+8. Why Use Both SQL and NoSQL?
+
+This helps you show both skills clearly.
+
+PostgreSQL
+
+Use for:
+
+users
+jobs
+applications
+companies
+match scores
+saved jobs
+
+Because these are structured relational entities.
+
+MongoDB
+
+Use for:
+
+parsed resume JSON
+AI reasoning logs
+prompt-response history
+unstructured job metadata
+interview question sets
+
+Because these are flexible and nested.
+
+9. Frontend Screens
+
+Here is exactly how the frontend should look.
+
+Screen 1: Landing Page
+
+Sections:
+
+product title
+short explanation
+upload resume CTA
+“Find jobs smarter, not harder”
+
+Buttons:
+
+Upload Resume
+Explore Demo
+Screen 2: Dashboard
+
+Cards:
+
+total matched jobs
+saved jobs
+applied jobs
+interview count
+
+Sections:
+
+recommended jobs
+recent activity
+skill gap summary
+Screen 3: Resume Upload Page
+
+Elements:
+
+drag-and-drop file upload
+supported formats
+extracted skills preview
+profile summary after parsing
+Screen 4: Job Search Page
+
+Filters:
+
+role
+location
+remote/hybrid/on-site
+experience level
+company
+salary range
+
+Job cards show:
+
+title
+company
+location
+fit score
+posted date
+source
+Screen 5: Job Details + AI Analysis
+
+This is your most important page.
+
+It shows:
+
+full job description
+AI match score
+matched skills
+missing skills
+why recommended
+resume improvement suggestions
+interview questions
+
+Buttons:
+
+Save Job
+Track Application
+Optimize Resume
+Generate Interview Prep
+Screen 6: Application Tracker
+
+Table:
+
+company
+role
+status
+date applied
+notes
+
+Statuses:
+
+saved
+applied
+OA
+interview
+rejected
+offer
+Screen 7: Resume Optimizer
+
+Left side:
+
+original bullet points
+
+Right side:
+
+AI improved bullet points
+Screen 8: Interview Prep Page
+
+Shows:
+
+technical questions
+behavioral questions
+role-specific preparation topics
+mock answer hints
+10. Detailed Backend Responsibilities
+FastAPI services
+1. Resume Service
+upload resume
+parse text
+extract skills
+save profile
+2. Job Service
+fetch jobs
+store jobs
+search jobs
+filter jobs
+3. Match Service
+compare job and resume
+compute score
+return strengths and gaps
+4. Optimization Service
+generate tailored resume bullets
+suggest missing keywords
+5. Interview Service
+generate interview questions
+role-based prep plan
+6. Tracker Service
+save application status
+fetch user applications
+11. Suggested API Endpoints
+Resume
+POST /resume/upload
+GET /resume/{user_id}
+POST /resume/parse
+Jobs
+GET /jobs
+GET /jobs/{job_id}
+POST /jobs/fetch
+GET /jobs/search
+Matching
+POST /match/job/{job_id}/user/{user_id}
+GET /matches/{user_id}
+Resume Optimization
+POST /resume/optimize
+Interview Prep
+POST /interview/questions
+Tracker
+POST /applications
+GET /applications/{user_id}
+PATCH /applications/{application_id}
+12. AI Components
+
+Now the most important part: what exactly AI is doing.
+
+AI Task 1: Resume Skill Extraction
+
+Prompt extracts:
+
+technical skills
+tools
+frameworks
+roles
+project themes
+AI Task 2: Job Requirement Understanding
+
+Prompt extracts:
+
+mandatory skills
+preferred skills
+experience level
+domain
+role type
+AI Task 3: Job Fit Scoring
+
+You should not rely only on LLM.
+
+Use a hybrid method:
+
+keyword/skill overlap score
+semantic similarity
+LLM explanation layer
+
+So the score feels more reliable.
+
+AI Task 4: Skill Gap Analysis
+
+AI explains:
+
+what is missing
+what matters most
+what can be improved quickly
+AI Task 5: Resume Tailoring
+
+AI rewrites bullets according to job requirements.
+
+AI Task 6: Interview Preparation
+
+AI generates likely questions from:
+
+job description
+student background
+role type
+13. How Match Score Should Work
+
+Do not say “OpenAI gave the score.”
+That sounds weak.
+
+Use a scoring formula.
+
+Example:
+40% skill overlap
+20% role/domain similarity
+15% education relevance
+15% project relevance
+10% bonus keywords / preferred tools
+
+Then AI explains the score in natural language.
+
+Example output:
+
+Match Score: 78%
+Strong in Python, FastAPI, SQL
+Missing Docker, CI/CD, Redis
+Good match for backend fresher roles
+
+This is much more defendable.
+
+14. Data Model
+PostgreSQL tables
+users
+id
+name
+email
+university
+degree
+target_role
+resumes
+id
+user_id
+file_url
+uploaded_at
+parsed_text
+jobs
+id
+source
+external_job_id
+company
+title
+description
+location
+employment_type
+posted_at
+apply_url
+applications
+id
+user_id
+job_id
+status
+applied_at
+notes
+match_scores
+id
+user_id
+job_id
+score
+strengths
+gaps
+created_at
+MongoDB collections
+parsed_profiles
+user_id
+skills
+tools
+projects
+domains
+education_summary
+ai_logs
+request_type
+prompt_version
+input
+output
+latency
+model_name
+interview_prep
+user_id
+job_id
+generated_questions
+preparation_topics
+15. Folder Structure
+
+A clean structure:
+
+career-copilot/
+│
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── pages/
+│   ├── services/
+│   └── types/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── api/
+│   │   ├── services/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── db/
+│   │   ├── utils/
+│   │   └── prompts/
+│   │
+│   ├── workers/
+│   └── tests/
+│
+├── data-fetchers/
+│   ├── greenhouse/
+│   ├── lever/
+│   ├── company_pages/
+│   └── sample_data/
+│
+├── docs/
+├── docker-compose.yml
+├── README.md
+└── .github/
+16. Frontend Design Style
+
+Keep the UI simple and modern.
+
+Theme
+clean white or dark theme
+dashboard cards
+clear skill badges
+progress bars for fit score
+filters sidebar
+job cards with action buttons
+Key visual elements
+score circles
+matched vs missing skills tags
+timeline for applications
+modal for AI-generated resume rewrite
+
+This makes your demo attractive without overcomplicating frontend.
+
+17. Demo Flow You Should Show
+
+This is the exact live demo.
+
+Demo Story
+
+“I built an AI career intelligence platform for students that helps them find relevant jobs, understand their fit, and prepare more effectively.”
+
+Live Demo Steps
+1
+
+Open dashboard.
+
+Say:
+“This is the student’s career dashboard showing recommended roles and application activity.”
+
+2
+
+Upload a resume.
+
+Say:
+“The system parses the resume and extracts key skills, education, and project signals.”
+
+3
+
+Go to jobs page.
+
+Show jobs fetched from database.
+
+Say:
+“Jobs are periodically fetched from supported sources and normalized for fast analysis.”
+
+4
+
+Click one job.
+
+Show:
+
+match score
+strengths
+missing skills
+why recommended
+
+Say:
+“This score combines structured rule-based scoring with LLM reasoning.”
+
+5
+
+Click optimize resume.
+
+Show original and improved bullet.
+
+6
+
+Click interview prep.
+
+Show generated interview questions.
+
+7
+
+Track application.
+
+Change status to applied/interview.
+
+That is a complete, impressive demo.
+
+18. What to Say if They Ask “Why AI?”
+
+Good question.
+Because this system is not just storing jobs.
+
+AI is needed for:
+
+extracting meaning from resumes
+understanding job descriptions
+matching beyond keywords
+identifying missing skills
+generating personalized guidance
+tailoring resumes
+preparing interviews
+
+Without AI, it becomes only a basic job board.
+
+19. What to Say if They Ask “Why Not Just Use LinkedIn?”
+
+Answer:
+
+LinkedIn shows jobs, but it does not deeply personalize the decision-making process for a student’s exact profile. Our platform helps students understand fit, identify skill gaps, optimize their application, and prepare for interviews within one workflow.
+
+That is the value.
+
+20. What to Say if They Ask “Is This Scalable?”
+
+Answer:
+
+Yes. The architecture separates job ingestion, AI analysis, and user-facing APIs. Job fetching runs asynchronously, structured entities are stored in PostgreSQL, flexible AI outputs are stored in MongoDB, and the frontend reads preprocessed results for low latency.
+
+Strong answer.
+
+21. What to Build First
+
+Do not build everything at once.
+
+Phase 1
+resume upload
+job database
+job listing page
+match scoring
+job details analysis
+Phase 2
+resume optimization
+interview prep
+application tracker
+Phase 3
+scheduled job fetchers
+analytics
+admin dashboard
+
+This keeps it manageable.
+
+22. Best Demo Version for You
+
+For demo, build with:
+
+1 user
+200–500 job records
+2–3 fetch sources
+1 uploaded resume
+1 working match engine
+1 resume optimizer
+1 interview prep generator
+
+That is enough.
+
+You do not need a giant production build.
+
+23. One-Line Product Summary
+
+Use this everywhere:
+
+CareerCopilot AI is an AI-powered career intelligence platform that helps students discover relevant jobs, understand job fit, identify skill gaps, optimize resumes, and prepare for interviews through a unified workflow.
+
+24. Final Recommendation on Real-Time Fetching
+
+Use this design:
+
+Recommended
+scheduled fetch every 6–12 hours
+database-backed job search
+manual refresh for selected sources
+Do not do
+fully live scrape everything on every search
+
+Because that is unstable for demo.

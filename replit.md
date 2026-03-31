@@ -94,3 +94,30 @@ Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHea
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+
+### `artifacts/career-copilot` (`@workspace/career-copilot`)
+
+React + Vite frontend. The main CareerCopilot AI product UI.
+
+- Entry: `src/main.tsx`
+- Routing: wouter with `WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}`
+- Pages: landing, dashboard, jobs, job-detail, resume, resume-optimize, interview-prep, tracker, not-found
+- Components: `src/components/layout.tsx` (sidebar + mobile nav), shadcn/ui
+- Styling: Tailwind CSS + shadcn/ui theme
+- Preview path: `/`
+
+### `artifacts/api-server` routes
+
+All routes in `src/routes/`:
+- `health.ts` — `GET /api/health`
+- `resume.ts` — `POST /api/resume/upload` (multer + pdf-parse + OpenAI parsing), `GET /api/resume/profile`
+- `jobs.ts` — `GET /api/jobs` (filters: role, location, workMode, jobType, search, limit, offset), `GET /api/jobs/:id`
+- `match.ts` — `GET /api/match/:jobId` (AI match scoring)
+- `optimize.ts` — `POST /api/resume/optimize` (AI resume bullet improvements)
+- `interview.ts` — `GET /api/interview/:jobId` (AI interview questions generation)
+- `tracker.ts` — `GET/POST /api/applications`, `PATCH /api/applications/:id`
+- `dashboard.ts` — `GET /api/dashboard`
+
+AI integration: `@workspace/integrations-openai-ai-server` exports `{ openai }` — a pre-configured OpenAI SDK instance (NOT a factory function). Use `openai` directly.
+
+Database: 4 tables — `resume_profiles`, `jobs` (12 seeded), `job_matches`, `applications`.
